@@ -27,6 +27,10 @@ class WebsiteSelectorMap {
 				if (youtubeSummaryInDescription) {
 					return youtubeSummaryInDescription
 				}
+				const youtubeAskButton = this.getNThParent(document.querySelector('.ytd-menu-renderer .you-chat-entrypoint-button'), 1)
+				if (youtubeAskButton) {
+					return youtubeAskButton
+				}
 			},
 			google: () => {
 				const oldStyle = document.querySelector('div[data-mcpr]')
