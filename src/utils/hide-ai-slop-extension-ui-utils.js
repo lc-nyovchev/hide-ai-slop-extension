@@ -166,7 +166,21 @@ export class InterfaceBuilder {
 		)
 	}
 	createHeader() {
-		return h2(UI_CONSTANTS.DEFAULT_TITLE)
+		return div(
+			{
+				class: 'header-container'
+			},
+			h2(UI_CONSTANTS.DEFAULT_TITLE),
+			this.createVersionInfo()
+		)
+	}
+	createVersionInfo() {
+		return div(
+			{
+				class: 'version-info-container'
+			},
+			this.themeUtils.getVersion()
+		)
 	}
 	createDedication(state) {
 		const editMode = van.state(false)

@@ -164,4 +164,7 @@ export class ThemeUtils {
         this.engineUtils.action().setIcon({path: this.getIconPath(enabled)})
         this.engineUtils.action().setTitle({title: enabled ? UI_CONSTANTS.DEFAULT_TITLE : UI_CONSTANTS.DISABLED_TITLE})
     }
+	getVersion() {
+		return this.engineUtils.runtime().getVersion()
+	}
 }

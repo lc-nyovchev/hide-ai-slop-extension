@@ -272,4 +272,15 @@ describe('ThemeUtils', () => {
 			expect(engineUtils.storageRemove).toHaveBeenCalledWith(website)
 		})
 	})
+	describe('getVersion', () => {
+		it('should call the proper internals', ({ themeUtils, engineUtils }) => {
+			engineUtils.runtime().getVersion.mockReturnValueOnce('1.19')
+
+			const version = themeUtils.getVersion()
+
+			expect(version).toBe('1.19')
+			expect(engineUtils.runtime).toHaveBeenCalled()
+			expect(engineUtils.runtime().getVersion).toHaveBeenCalled()
+		})
+	})
 })
