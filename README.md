@@ -1,3 +1,5 @@
+![Made in the EU](docs/assets/made-in-the-eu.svg)
+
 # Hide AI Slop
 A `manifest v3` Chrome/Chromium extension for automatically hiding AI generated slop summaries
 
