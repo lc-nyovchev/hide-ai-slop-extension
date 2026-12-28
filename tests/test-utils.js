@@ -13,9 +13,10 @@ export default {
 				}
 			},
 			runtime: {
-				sendMessage: this.namedMock('sendMessage')
+				sendMessage: this.namedMock('sendMessage'),
+				getVersion: this.namedMock('getVersion')
 			},
-			action: this.namedMock('action')
+			action: this.namedMock('action'),
 		}
 	},
 	mockEngineUtils() {
