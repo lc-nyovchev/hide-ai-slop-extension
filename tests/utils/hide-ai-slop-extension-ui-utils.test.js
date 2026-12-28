@@ -82,9 +82,6 @@ describe('ui-utils', () => {
 			})
 		})
 		describe('createHeader', () => {
-			beforeEach(async ({ engineUtils }) => {
-				vi.spyOn(engineUtils.runtime(), 'getVersion').mockReturnValue('1.19')
-			})
 			it('should create the proper header', async ({ interfaceBuilder }) => {
 				const header = testUtils.mockVanJSRender(interfaceBuilder.createHeader())
 
@@ -94,22 +91,19 @@ describe('ui-utils', () => {
 							${UI_CONSTANTS.DEFAULT_TITLE}
 						</h2>
 						<div class="version-info-container">
-							1.19
+							${testUtils.getManifestVersion()}
 						</div>
 					</div>
 				`))
 			})
 		})
 		describe('createVersionInfo', () => {
-			beforeEach(async ({ engineUtils }) => {
-				vi.spyOn(engineUtils.runtime(), 'getVersion').mockReturnValue('1.19')
-			})
 			it('should generate the proper version', async({ interfaceBuilder, engineUtils }) => {
 				const version = testUtils.mockVanJSRender(interfaceBuilder.createVersionInfo())
 
 				expect(version.outerHTML).toMatchInlineSnapshot(testUtils.sanitizeHtml(`
 					<div class="version-info-container">
-						1.19
+						${testUtils.getManifestVersion()}
 					</div>
 				`))
 

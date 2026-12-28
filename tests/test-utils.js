@@ -1,8 +1,10 @@
 import { vi } from "vitest"
 import { EngineUtils } from "../src/utils/hide-ai-slop-extension-utils.js"
+import fs from "fs"
 
 export default {
 	namedMock: name => vi.fn().mockName(name),
+	getManifestVersion: () => JSON.parse(fs.readFileSync('manifest.json', 'utf8')).version,
 	mockChrome() {
 		return {
 			storage: {
@@ -14,7 +16,7 @@ export default {
 			},
 			runtime: {
 				sendMessage: this.namedMock('sendMessage'),
-				getVersion: this.namedMock('getVersion')
+				getVersion: this.namedMock('getVersion').mockReturnValue(this.getManifestVersion())
 			},
 			action: this.namedMock('action'),
 		}
